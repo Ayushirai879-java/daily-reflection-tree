@@ -1,0 +1,274 @@
+{
+  "start": "START",
+  "nodes": {
+
+    "START": {
+      "type": "start",
+      "text": "Good evening. Let's take a few minutes to reflect on your day.",
+      "next": "A1_Q1"
+    },
+
+    "A1_Q1": {
+      "type": "question",
+      "text": "How would you describe your day overall?",
+      "options": ["Productive", "Mixed", "Tough", "Frustrating"],
+      "next": {
+        "Productive": "A1_Q2_HIGH",
+        "Mixed": "A1_Q2_HIGH",
+        "Tough": "A1_Q2_LOW",
+        "Frustrating": "A1_Q2_LOW"
+      }
+    },
+
+    "A1_Q2_HIGH": {
+      "type": "question",
+      "text": "What contributed most to things going well?",
+      "options": [
+        "I prepared well",
+        "I adapted quickly",
+        "The team helped",
+        "Things just worked out"
+      ],
+      "signal": {
+        "I prepared well": "axis1_internal",
+        "I adapted quickly": "axis1_internal",
+        "The team helped": "axis1_external",
+        "Things just worked out": "axis1_external"
+      },
+      "next": "A1_Q3"
+    },
+
+    "A1_Q2_LOW": {
+      "type": "question",
+      "text": "When things didn't go well, what was your first instinct?",
+      "options": [
+        "Figure out what I could control",
+        "Wait for help",
+        "Feel stuck",
+        "Blame the situation"
+      ],
+      "signal": {
+        "Figure out what I could control": "axis1_internal",
+        "Wait for help": "axis1_external",
+        "Feel stuck": "axis1_external",
+        "Blame the situation": "axis1_external"
+      },
+      "next": "A1_Q3"
+    },
+
+    "A1_Q3": {
+      "type": "question",
+      "text": "When facing challenges today, how did you respond?",
+      "options": [
+        "Took initiative",
+        "Adjusted approach",
+        "Waited for direction",
+        "Avoided the issue"
+      ],
+      "signal": {
+        "Took initiative": "axis1_internal",
+        "Adjusted approach": "axis1_internal",
+        "Waited for direction": "axis1_external",
+        "Avoided the issue": "axis1_external"
+      },
+      "next": "A1_DECISION"
+    },
+
+    "A1_DECISION": {
+      "type": "decision",
+      "logic": "axis1_internal > axis1_external",
+      "true": "A1_REFLECT_INT",
+      "false": "A1_REFLECT_EXT"
+    },
+
+    "A1_REFLECT_INT": {
+      "type": "reflection",
+      "text": "You showed ownership today. You didn’t just react — you shaped outcomes. That’s internal control.",
+      "next": "BRIDGE_1_2"
+    },
+
+    "A1_REFLECT_EXT": {
+      "type": "reflection",
+      "text": "It felt like things happened to you today. That’s natural — but even small choices can shift control back to you.",
+      "next": "BRIDGE_1_2"
+    },
+
+    "BRIDGE_1_2": {
+      "type": "bridge",
+      "text": "Now let's shift from control → to contribution.",
+      "next": "A2_Q1"
+    },
+
+    
+    "A2_Q1": {
+      "type": "question",
+      "text": "Which situation stands out most?",
+      "options": [
+        "Helped someone",
+        "Did extra work",
+        "Felt overlooked",
+        "Expected support"
+      ],
+      "signal": {
+        "Helped someone": "axis2_contribution",
+        "Did extra work": "axis2_contribution",
+        "Felt overlooked": "axis2_entitlement",
+        "Expected support": "axis2_entitlement"
+      },
+      "next": "A2_Q2"
+    },
+
+    "A2_Q2": {
+      "type": "question",
+      "text": "How did you approach your responsibilities?",
+      "options": [
+        "Went beyond role",
+        "Completed assigned tasks",
+        "Did minimum required",
+        "Avoided effort"
+      ],
+      "signal": {
+        "Went beyond role": "axis2_contribution",
+        "Completed assigned tasks": "axis2_contribution",
+        "Did minimum required": "axis2_entitlement",
+        "Avoided effort": "axis2_entitlement"
+      },
+      "next": "A2_Q3"
+    },
+
+    "A2_Q3": {
+      "type": "question",
+      "text": "What motivated your actions today?",
+      "options": [
+        "Helping others succeed",
+        "Improving the outcome",
+        "Getting recognition",
+        "Avoiding criticism"
+      ],
+      "signal": {
+        "Helping others succeed": "axis2_contribution",
+        "Improving the outcome": "axis2_contribution",
+        "Getting recognition": "axis2_entitlement",
+        "Avoiding criticism": "axis2_entitlement"
+      },
+      "next": "A2_DECISION"
+    },
+
+    "A2_DECISION": {
+      "type": "decision",
+      "logic": "axis2_contribution > axis2_entitlement",
+      "true": "A2_REFLECT_POS",
+      "false": "A2_REFLECT_NEG"
+    },
+
+    "A2_REFLECT_POS": {
+      "type": "reflection",
+      "text": "You leaned toward contribution today. That builds long-term trust and growth.",
+      "next": "BRIDGE_2_3"
+    },
+
+    "A2_REFLECT_NEG": {
+      "type": "reflection",
+      "text": "Today had moments of expectation. Notice how shifting focus to contribution can change outcomes.",
+      "next": "BRIDGE_2_3"
+    },
+
+    "BRIDGE_2_3": {
+      "type": "bridge",
+      "text": "Now let’s expand your perspective — beyond just yourself.",
+      "next": "A3_Q1"
+    },
+
+    
+
+    "A3_Q1": {
+      "type": "question",
+      "text": "Who were you most focused on today?",
+      "options": [
+        "Myself",
+        "My work",
+        "My team",
+        "Customers/users"
+      ],
+      "signal": {
+        "Myself": "axis3_self",
+        "My work": "axis3_self",
+        "My team": "axis3_others",
+        "Customers/users": "axis3_others"
+      },
+      "next": "A3_Q2"
+    },
+
+    "A3_Q2": {
+      "type": "question",
+      "text": "During challenges, what mattered most?",
+      "options": [
+        "My stress",
+        "Finishing tasks",
+        "Supporting team",
+        "Delivering value"
+      ],
+      "signal": {
+        "My stress": "axis3_self",
+        "Finishing tasks": "axis3_self",
+        "Supporting team": "axis3_others",
+        "Delivering value": "axis3_others"
+      },
+      "next": "A3_Q3"
+    },
+
+    "A3_Q3": {
+      "type": "question",
+      "text": "How did your actions impact others?",
+      "options": [
+        "Didn’t think about it",
+        "Minimal impact",
+        "Helped someone",
+        "Improved outcome"
+      ],
+      "signal": {
+        "Didn’t think about it": "axis3_self",
+        "Minimal impact": "axis3_self",
+        "Helped someone": "axis3_others",
+        "Improved outcome": "axis3_others"
+      },
+      "next": "A3_DECISION"
+    },
+
+    "A3_DECISION": {
+      "type": "decision",
+      "logic": "axis3_others > axis3_self",
+      "true": "A3_REFLECT_POS",
+      "false": "A3_REFLECT_NEG"
+    },
+
+    "A3_REFLECT_POS": {
+      "type": "reflection",
+      "text": "You expanded beyond yourself today. That’s where meaning and impact grow.",
+      "next": "SUMMARY"
+    },
+
+    "A3_REFLECT_NEG": {
+      "type": "reflection",
+      "text": "Today was more self-focused. That’s okay — but widening perspective can reduce pressure.",
+      "next": "SUMMARY"
+    },
+
+    
+
+    "SUMMARY": {
+      "type": "summary",
+      "text": "Today you showed patterns across control, contribution, and perspective. Notice where you took ownership, where you gave, and where you expanded beyond yourself — those are your growth levers.",
+      "next": "END"
+    },
+
+    "END": {
+      "type": "end",
+      "text": "Reflection complete. See you tomorrow."
+    }
+  }
+}
+
+
+
+
